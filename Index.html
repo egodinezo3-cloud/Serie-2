@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Serie II – Promedio de Notas</title>
+</head>
+<body>
+  <h1>Resultados del Promedio</h1>
+  <div id="resultado"></div>
+  <div id="estadisticas"></div>
+
+  <script>
+    const notas = [];
+    let entrada;
+
+    do {
+      entrada = prompt("Ingrese una nota (0 para terminar):");
+      const nota = parseFloat(entrada);
+      if (!isNaN(nota) && nota !== 0) {
+        notas.push(nota);
+      }
+    } while (entrada !== "0");
+
+    const resultadoDiv = document.getElementById("resultado");
+    const estadisticasDiv = document.getElementById("estadisticas");
+
+    if (notas.length === 0) {
+      resultadoDiv.innerText = "No se ingresaron notas.";
+    } else {
+      const sum = notas.reduce((a, b) => a + b, 0);
+      const promedio = sum / notas.length;
+
+      let estado;
+      if (promedio >= 7 && promedio <= 10) {
+        estado = "PROMOCIONADO";
+      } else if (promedio >= 4 && promedio < 7) {
+        estado = "REGULAR";
+      } else if (promedio >= 0 && promedio < 4) {
+        estado = "REPROBADO";
+      } else {
+        estado = "ERROR EN PROMEDIO";
+      }
+
+      const mayoresA7 = notas.filter(n => n > 7).length;
+      const entre4y7 = notas.filter(n => n >= 4 && n <= 7).length;
+      const menoresA4 = notas.filter(n => n < 4).length;
+
+      resultadoDiv.innerHTML = `
+        <p><strong>Promedio:</strong> ${promedio.toFixed(2)}</p>
+        <p><strong>Estado:</strong> ${estado}</p>
+      `;
+      estadisticasDiv.innerHTML = `
+        <p><strong>Notas > 7:</strong> ${mayoresA7}</p>
+        <p><strong>Notas entre 4 y 7 (incluido):</strong> ${entre4y7}</p>
+        <p><strong>Notas < 4:</strong> ${menoresA4}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
